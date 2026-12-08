@@ -1,0 +1,45 @@
+/* UI Kit v1: opt-in classes; use semantic HTML with native controls. */
+.osdk-panel {
+  padding: var(--osdk-space-4);
+  border: 1px solid var(--osdk-line);
+  border-radius: var(--osdk-radius-large);
+  background: var(--osdk-surface-reading);
+  color: var(--osdk-text);
+}
+.osdk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--osdk-space-2);
+}
+.osdk-button, .osdk-input {
+  box-sizing: border-box;
+  min-block-size: 36px;
+  padding: 6px var(--osdk-space-3);
+  border: 1px solid var(--osdk-line);
+  border-radius: var(--osdk-radius-small);
+  color: var(--osdk-text);
+  background: var(--osdk-surface-control);
+  font: inherit;
+}
+.osdk-input { min-inline-size: 0; }
+.osdk-button { cursor: pointer; }
+.osdk-button:hover:enabled { box-shadow: inset 0 0 0 1px currentColor; }
+.osdk-button--primary {
+  background: var(--osdk-accent);
+  color: var(--osdk-on-accent);
+  border-color: transparent;
+}
+.osdk-button:disabled { opacity: .55; cursor: not-allowed; }
+:is(.osdk-input, .osdk-button):focus-visible {
+  outline: 2px solid var(--osdk-text);
+  outline-offset: 3px;
+}
+.osdk-empty {
+  margin: 0;
+  padding: var(--osdk-space-4);
+  border: 1px dashed var(--osdk-line);
+  border-radius: var(--osdk-radius-medium);
+  color: var(--osdk-secondary);
+}
+.osdk-empty[hidden] { display: none; }

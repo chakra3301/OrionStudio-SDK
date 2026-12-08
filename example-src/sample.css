@@ -1,0 +1,27 @@
+:root { color-scheme: light; font-family: var(--osdk-font); }
+body {
+  margin: 0;
+  background: var(--osdk-background);
+  color: var(--osdk-text);
+  font: 14px/1.5 var(--osdk-font);
+}
+.sample { width: min(100% - 32px, 540px); margin-inline: auto; padding-block: 30px 20px; }
+.intro { border-block-start: 1px solid var(--osdk-line); padding-block: 12px 20px; }
+.folio, #note-count { font: 12px/1.4 ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.folio { margin: 0; color: var(--osdk-secondary); }
+h1 { margin: 6px 0; font-size: clamp(31px, 7.4vw, 48px); letter-spacing: -.055em; line-height: 1.04; }
+.intro > p:last-child { max-width: 38ch; margin: 0; color: var(--osdk-secondary); }
+h2 { margin: 0; font-size: 17px; letter-spacing: -.025em; }
+.notes-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 8px; }
+#note-count { color: var(--osdk-secondary); }
+.note-entry { margin-block: var(--osdk-space-3); }
+label { display: block; margin-block-end: var(--osdk-space-1); }
+.osdk-input { flex: 1 1 130px; }
+.notes { margin: 0; padding-inline-start: var(--osdk-space-6); overflow-wrap: anywhere; }
+.notes li + li { margin-block-start: var(--osdk-space-2); }
+.status { margin: 0; color: var(--osdk-secondary); }
+.status:not(:empty) { margin-block-start: var(--osdk-space-2); }
+footer { margin-block-start: var(--osdk-space-3); color: var(--osdk-secondary); font-size: 12px; }
+@media (forced-colors: active) {
+  .osdk-button:hover:enabled { outline: 1px solid ButtonText; }
+}

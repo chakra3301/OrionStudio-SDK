@@ -1,0 +1,24 @@
+{
+  "id": "dev.orion.sdk.hello",
+  "name": "Hello Orion",
+  "version": "0.1.0",
+  "apiVersion": "1",
+  "engines": { "orion": "*" },
+  "publisher": "Orion SDK samples",
+  "entrypoints": { "ui": "ui.html" },
+  "activationEvents": ["onApp:sdk-hello"],
+  "dependencies": {},
+  "contributes": {
+    "apps": [
+      {
+        "id": "sdk-hello",
+        "name": "Hello Orion",
+        "description": "A scratchpad that follows Orion Studio’s appearance.",
+        "accent": "cyan",
+        "window": { "width": 620, "height": 500 }
+      }
+    ],
+    "commands": [{ "id": "sdk-hello.open", "title": "Open Hello Orion", "app": "sdk-hello" }]
+  },
+  "permissions": []
+}

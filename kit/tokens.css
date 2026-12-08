@@ -1,0 +1,28 @@
+/* UI Kit v1: original/fallback palette. Live Orion values layer over these. */
+:root {
+  --osdk-background: #e9eae4;
+  --osdk-panel: #f6f6f0;
+  --osdk-raised: #dedfd8;
+  --osdk-text: #26322f;
+  --osdk-secondary: #465751;
+  --osdk-muted: #58645d;
+  --osdk-line: #9fa8a1;
+  --osdk-hover: #dde4dd;
+  --osdk-accent: #3e4d7d;
+  --osdk-on-accent: #fff;
+  --osdk-error: #982b3b;
+  --osdk-surface-navigation: var(--osdk-panel);
+  --osdk-surface-reading: var(--osdk-panel);
+  --osdk-surface-raised: var(--osdk-raised);
+  --osdk-surface-transient: var(--osdk-raised);
+  --osdk-surface-control: var(--osdk-raised);
+  --osdk-radius-small: 4px;
+  --osdk-radius-medium: 7px;
+  --osdk-radius-large: 10px;
+  --osdk-space-1: 4px;
+  --osdk-space-2: 8px;
+  --osdk-space-3: 12px;
+  --osdk-space-4: 16px;
+  --osdk-space-6: 24px;
+  --osdk-font: system-ui, sans-serif;
+}

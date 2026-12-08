@@ -1,0 +1,243 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Orion Studio
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello Orion</title>
+  <style>
+/* UI Kit v1: original/fallback palette. Live Orion values layer over these. */
+:root {
+  --osdk-background: #e9eae4;
+  --osdk-panel: #f6f6f0;
+  --osdk-raised: #dedfd8;
+  --osdk-text: #26322f;
+  --osdk-secondary: #465751;
+  --osdk-muted: #58645d;
+  --osdk-line: #9fa8a1;
+  --osdk-hover: #dde4dd;
+  --osdk-accent: #3e4d7d;
+  --osdk-on-accent: #fff;
+  --osdk-error: #982b3b;
+  --osdk-surface-navigation: var(--osdk-panel);
+  --osdk-surface-reading: var(--osdk-panel);
+  --osdk-surface-raised: var(--osdk-raised);
+  --osdk-surface-transient: var(--osdk-raised);
+  --osdk-surface-control: var(--osdk-raised);
+  --osdk-radius-small: 4px;
+  --osdk-radius-medium: 7px;
+  --osdk-radius-large: 10px;
+  --osdk-space-1: 4px;
+  --osdk-space-2: 8px;
+  --osdk-space-3: 12px;
+  --osdk-space-4: 16px;
+  --osdk-space-6: 24px;
+  --osdk-font: system-ui, sans-serif;
+}
+/* UI Kit v1: opt-in classes; use semantic HTML with native controls. */
+.osdk-panel {
+  padding: var(--osdk-space-4);
+  border: 1px solid var(--osdk-line);
+  border-radius: var(--osdk-radius-large);
+  background: var(--osdk-surface-reading);
+  color: var(--osdk-text);
+}
+.osdk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--osdk-space-2);
+}
+.osdk-button, .osdk-input {
+  box-sizing: border-box;
+  min-block-size: 36px;
+  padding: 6px var(--osdk-space-3);
+  border: 1px solid var(--osdk-line);
+  border-radius: var(--osdk-radius-small);
+  color: var(--osdk-text);
+  background: var(--osdk-surface-control);
+  font: inherit;
+}
+.osdk-input { min-inline-size: 0; }
+.osdk-button { cursor: pointer; }
+.osdk-button:hover:enabled { box-shadow: inset 0 0 0 1px currentColor; }
+.osdk-button--primary {
+  background: var(--osdk-accent);
+  color: var(--osdk-on-accent);
+  border-color: transparent;
+}
+.osdk-button:disabled { opacity: .55; cursor: not-allowed; }
+:is(.osdk-input, .osdk-button):focus-visible {
+  outline: 2px solid var(--osdk-text);
+  outline-offset: 3px;
+}
+.osdk-empty {
+  margin: 0;
+  padding: var(--osdk-space-4);
+  border: 1px dashed var(--osdk-line);
+  border-radius: var(--osdk-radius-medium);
+  color: var(--osdk-secondary);
+}
+.osdk-empty[hidden] { display: none; }
+:root { color-scheme: light; font-family: var(--osdk-font); }
+body {
+  margin: 0;
+  background: var(--osdk-background);
+  color: var(--osdk-text);
+  font: 14px/1.5 var(--osdk-font);
+}
+.sample { width: min(100% - 32px, 540px); margin-inline: auto; padding-block: 30px 20px; }
+.intro { border-block-start: 1px solid var(--osdk-line); padding-block: 12px 20px; }
+.folio, #note-count { font: 12px/1.4 ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.folio { margin: 0; color: var(--osdk-secondary); }
+h1 { margin: 6px 0; font-size: clamp(31px, 7.4vw, 48px); letter-spacing: -.055em; line-height: 1.04; }
+.intro > p:last-child { max-width: 38ch; margin: 0; color: var(--osdk-secondary); }
+h2 { margin: 0; font-size: 17px; letter-spacing: -.025em; }
+.notes-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 8px; }
+#note-count { color: var(--osdk-secondary); }
+.note-entry { margin-block: var(--osdk-space-3); }
+label { display: block; margin-block-end: var(--osdk-space-1); }
+.osdk-input { flex: 1 1 130px; }
+.notes { margin: 0; padding-inline-start: var(--osdk-space-6); overflow-wrap: anywhere; }
+.notes li + li { margin-block-start: var(--osdk-space-2); }
+.status { margin: 0; color: var(--osdk-secondary); }
+.status:not(:empty) { margin-block-start: var(--osdk-space-2); }
+footer { margin-block-start: var(--osdk-space-3); color: var(--osdk-secondary); font-size: 12px; }
+@media (forced-colors: active) {
+  .osdk-button:hover:enabled { outline: 1px solid ButtonText; }
+}
+  </style>
+</head>
+<body data-orion-appearance="v1" data-orion-skin="standard">
+  <main class="sample">
+    <header class="intro">
+      <p class="folio">Plugin SDK / UI Kit v1</p>
+      <h1>Hello Orion</h1>
+      <p>Start with a scratchpad that takes on Studio’s colors without losing its own layout.</p>
+    </header>
+    <section class="osdk-panel" aria-labelledby="notes-title">
+      <div class="notes-heading">
+        <h2 id="notes-title">Quick notes</h2>
+        <span id="note-count">0 notes</span>
+      </div>
+      <div class="note-entry">
+        <label for="note">New note</label>
+        <div class="osdk-toolbar">
+          <input class="osdk-input" id="note" name="note" maxlength="96">
+          <button class="osdk-button osdk-button--primary" id="add-note" type="button">Add note</button>
+        </div>
+      </div>
+      <ul class="notes" id="notes" hidden></ul>
+      <p id="empty" class="osdk-empty">No notes yet. Add one to get started.</p>
+      <p class="status" id="status" role="status"></p>
+    </section>
+    <footer>Made for Orion Studio <span aria-hidden="true">·</span> by Orion SDK samples</footer>
+  </main>
+  <script>
+/* UI Kit v1: maps the documented host snapshot to scoped CSS properties. */
+function connectOrionAppearance(appearance = window.orion?.appearance) {
+  if (!appearance) return () => {};
+
+  // Own a dedicated stylesheet so releasing the theme cannot erase author styles.
+  const root = document.documentElement;
+  const sheet = document.createElement("style");
+  document.head.append(sheet);
+  const index = sheet.sheet.insertRule(':root[data-osdk-theme="orion"] {}');
+  const declarations = sheet.sheet.cssRules[index].style;
+  const colorTokens = {
+    background: "background", panel: "panel", raised: "raised", text: "text",
+    secondary: "secondary", muted: "muted", line: "line", hover: "hover",
+    accent: "accent", onAccent: "on-accent", error: "error",
+  };
+  const surfaceFallbacks = {
+    navigation: "panel", reading: "panel", raised: "raised", transient: "raised", control: "raised",
+  };
+
+  function apply(next) {
+    if (next?.version !== 1 || next.mode !== "orion") {
+      delete root.dataset.osdkTheme;
+      return;
+    }
+    for (const [key, token] of Object.entries(colorTokens)) {
+      declarations.setProperty(`--osdk-${token}`, next.colors[key]);
+    }
+    for (const [role, fallback] of Object.entries(surfaceFallbacks)) {
+      declarations.setProperty(`--osdk-surface-${role}`,
+        next.reduceTransparency ? next.colors[fallback] : next.surfaces?.[role] ?? next.colors[fallback]);
+    }
+    for (const radius of ["small", "medium", "large"]) {
+      declarations.setProperty(`--osdk-radius-${radius}`, `${next.radii[radius]}px`);
+    }
+    declarations.colorScheme = next.colorScheme;
+    root.dataset.osdkTheme = "orion";
+  }
+
+  apply(appearance.get());
+  const unsubscribe = appearance.subscribe(apply);
+  return () => {
+    unsubscribe();
+    delete root.dataset.osdkTheme;
+    sheet.remove();
+  };
+}
+const disconnectAppearance = connectOrionAppearance();
+window.addEventListener("pagehide", event => {
+  if (!event.persisted) disconnectAppearance();
+});
+
+const input = document.querySelector("#note");
+const notes = document.querySelector("#notes");
+const empty = document.querySelector("#empty");
+const tally = document.querySelector("#note-count");
+const status = document.querySelector("#status");
+// Plugin frames do not allow form submission. Keep this action local.
+function addNote() {
+  const value = input.value.trim();
+  if (!value) {
+    status.textContent = "Enter a note first.";
+    input.focus();
+    return;
+  }
+  const item = document.createElement("li");
+  item.textContent = value;
+  notes.append(item);
+  notes.hidden = false;
+  empty.hidden = true;
+  const count = notes.childElementCount;
+  tally.textContent = `${count} ${count === 1 ? "note" : "notes"}`;
+  status.textContent = count === 1 ? "Note added." : `Note added. ${count} total.`;
+  input.value = "";
+  input.focus();
+}
+document.querySelector("#add-note").addEventListener("click", addNote);
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.isComposing) {
+    event.preventDefault();
+    addNote();
+  }
+});
+  </script>
+</body>
+</html>

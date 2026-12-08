@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orion Studio Plugin UI Kit preview</title>
+  <style>
+    :root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; color: #f0f0ec; background: #202322; }
+    body { width: min(100% - 32px, 760px); margin: 32px auto; }
+    header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; }
+    h1 { margin: 0; font-size: clamp(23px, 5vw, 34px); letter-spacing: -.035em; }
+    label { display: flex; align-items: center; gap: 8px; }
+    select { padding: 5px; font: inherit; }
+    p { margin-block: 8px 16px; color: #bdc4bf; }
+    iframe { width: 100%; height: max(480px, 68vh); display: block; border: 1px solid #747f77; box-sizing: border-box; }
+  </style>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Plugin UI Kit preview</h1>
+    <label for="theme">Appearance
+      <select id="theme" disabled>
+        <option value="dark">Studio dark</option>
+        <option value="light">Studio light</option>
+        <option value="custom">Custom accent</option>
+        <option value="reduced">Glass with reduced transparency</option>
+        <option value="original">Original</option>
+      </select>
+    </label>
+  </header>
+  <p id="preview-status" role="status">Loading Hello Orion…</p>
+  <iframe id="sample-frame" title="Hello Orion scratchpad" sandbox="allow-scripts"></iframe>
+</body>
+</html>
